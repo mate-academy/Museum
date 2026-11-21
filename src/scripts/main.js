@@ -6,10 +6,16 @@ const menu = document.querySelector('.menu');
 const overlay = document.querySelector('.menu-overlay');
 const menuLinks = document.querySelectorAll('.menu__link');
 
+let savedScrollPosition = 0;
+
 function openMenu() {
+  savedScrollPosition = window.scrollY;
+
+  document.body.style.top = `-${savedScrollPosition}px`;
+  document.body.classList.add('menu-open');
+
   menu.classList.add('is-open');
   overlay.classList.add('is-open');
-  document.body.classList.add('menu-open');
 
   menu.removeAttribute('inert');
   menu.setAttribute('aria-hidden', 'false');
@@ -25,11 +31,18 @@ function closeMenu(restoreFocus = true) {
 
   menu.classList.remove('is-open');
   overlay.classList.remove('is-open');
-  document.body.classList.remove('menu-open');
 
   menu.setAttribute('inert', '');
   menu.setAttribute('aria-hidden', 'true');
   menuButton.setAttribute('aria-expanded', 'false');
+
+  document.body.classList.remove('menu-open');
+  document.body.style.top = '';
+
+  window.scrollTo({
+    top: savedScrollPosition,
+    behavior: 'instant',
+  });
 }
 
 menuButton.addEventListener('click', openMenu);
