@@ -1,0 +1,159 @@
+.gallery {
+  position: relative;
+
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0 90px;
+
+  font-family: Montserrat, sans-serif;
+
+  @include on-tablet {
+    padding: 0 34px;
+  }
+
+  @include on-mobile {
+    padding: 0 20px;
+  }
+
+  &__images {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 30px 0;
+
+    width: 1170px;
+    max-width: 100%;
+    margin: 0 auto;
+
+    @include on-tablet {
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+
+      overflow-x: auto;
+      display: flex;
+      gap: 20px;
+
+      width: 100%;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  &__image {
+    cursor: pointer;
+
+    display: block;
+
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    @include hover(transform, scale(1.03));
+
+    @include on-tablet {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
+
+    @include on-mobile {
+      scroll-snap-align: center;
+    }
+
+    &--first {
+      grid-column: 1 / 5;
+      grid-row: 1;
+      width: 370px;
+      height: 600px;
+    }
+
+    &--second {
+      grid-column: 5 / 13;
+      grid-row: 1;
+      justify-self: end;
+
+      width: 770px;
+      height: 600px;
+    }
+
+    &--third {
+      grid-column: 1 / 9;
+      grid-row: 2;
+      width: 770px;
+      height: 360px;
+    }
+
+    &--fourth {
+      grid-column: 9 / 13;
+      grid-row: 2;
+      justify-self: end;
+
+      width: 370px;
+      height: 360px;
+    }
+
+    &--first,
+    &--second,
+    &--third,
+    &--fourth {
+      @include on-tablet {
+        width: calc((100% - 20px) / 2);
+        height: 543px;
+      }
+
+      @include on-mobile {
+        width: 100%;
+        height: 410px;
+      }
+    }
+  }
+
+  &__title {
+    margin-top: 200px;
+    margin-bottom: 54px;
+
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 100%;
+
+    @include on-tablet {
+      margin-top: 100px;
+      margin-bottom: 48px;
+      font-size: 36px;
+      text-align: center;
+    }
+
+    @include on-mobile {
+      margin-top: 70px;
+      margin-bottom: 40px;
+    }
+  }
+
+  &__dots {
+    display: none;
+
+    @include on-tablet {
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+  }
+
+  &__dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background-color: #e0e0e0;
+
+    &--active {
+      background-color: #1a5a4c;
+    }
+  }
+}

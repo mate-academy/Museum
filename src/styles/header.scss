@@ -1,0 +1,266 @@
+.header {
+  position: relative;
+
+  width: 100%;
+  height: 725px;
+  margin: 0;
+
+  font-family: Montserrat, sans-serif;
+
+  @include on-tablet {
+    height: 400px;
+  }
+
+  @include on-mobile {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  &__title {
+    position: absolute;
+    z-index: 2;
+    top: 206px;
+    left: max(55px, calc((100% - 1228px) / 2 + 55px));
+
+    max-width: 900px;
+    margin: 0;
+
+    font-family: Montserrat, sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 120%;
+    color: #000;
+
+    @include on-tablet {
+      top: 120px;
+      left: 34px;
+    }
+
+    @include on-mobile {
+      position: static;
+      order: 2;
+      font-size: 45px;
+      text-align: center;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: min(59%, 1000px);
+    height: 755px;
+
+    object-fit: cover;
+
+    @include on-tablet {
+      width: 50%;
+      height: 400px;
+    }
+
+    @include on-mobile {
+      position: static;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__logo {
+    cursor: pointer;
+
+    position: absolute;
+    z-index: 3;
+    top: 20px;
+    right: 900px;
+
+    margin: 0;
+
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 100%;
+    color: #000;
+    text-decoration: none;
+
+    @include hover(color, #1a5a4c);
+
+    @include on-tablet {
+      right: auto;
+      left: 62%;
+      transform: translateX(-50%);
+      font-size: 36px;
+    }
+
+    @include on-mobile {
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 30px;
+    }
+  }
+
+  &__text {
+    cursor: pointer;
+
+    position: absolute;
+    top: 467px;
+    left: max(55px, calc((100% - 1228px) / 2 + 55px));
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 268px;
+    height: 70px;
+    margin: 0;
+    border: 1px solid #1a5a4c;
+
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 100%;
+    color: #000;
+    text-decoration: none;
+
+    @include hover(color, #1a5a4c);
+
+    @include on-tablet {
+      top: 326px;
+      left: 34px;
+
+      box-sizing: border-box;
+      width: min(270px, calc(50% - 34px));
+      height: 70px;
+
+      font-size: 16px;
+    }
+
+    @include on-mobile {
+      position: static;
+
+      order: 3;
+
+      width: 100%;
+      height: 50px;
+
+      font-size: 16px;
+    }
+  }
+
+  &__arrow-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+    margin-left: auto;
+
+    background-color: #1a5a4c;
+
+    @include hover(background-color, #144438);
+
+    @include on-mobile {
+      width: 50px;
+      height: 50px;
+    }
+  }
+
+  &__button-label {
+    flex: 1;
+    text-align: center;
+  }
+
+  &__L-text {
+    position: absolute;
+    top: 80%;
+    left: 55px;
+    transform: rotate(-90deg);
+
+    display: inline-block;
+
+    color: #687480;
+    text-decoration: none;
+
+    @include hover(color, #1a5a4c);
+
+    @include on-tablet {
+      display: none;
+    }
+  }
+
+  &__L-text::before {
+    content: '';
+
+    position: absolute;
+    bottom: -120%;
+    left: -40px;
+    transform: rotate(-90deg);
+
+    width: 1px;
+    height: 70px;
+
+    background-color: #1a5a4c;
+  }
+
+  &__br-open {
+    cursor: pointer;
+
+    position: absolute;
+    top: 39px;
+    left: 55px;
+
+    border: none;
+
+    background: transparent;
+
+    @include hover(transform, scale(1.1));
+
+    @include on-tablet {
+      top: 30px;
+      left: 34px;
+    }
+
+    @include on-mobile {
+      top: 24px;
+      left: 24px;
+    }
+  }
+
+  &__br-close {
+    cursor: pointer;
+
+    position: absolute;
+    z-index: 11;
+    top: 39px;
+    left: 55px;
+
+    display: none;
+
+    border: none;
+
+    background: transparent;
+
+    @include hover(transform, scale(1.1));
+
+    @include on-tablet {
+      top: 30px;
+      left: 34px;
+    }
+
+    @include on-mobile {
+      top: 24px;
+      left: 24px;
+    }
+  }
+
+  &:has(.nav:target) {
+    .header__br-open {
+      display: none;
+    }
+
+    .header__br-close {
+      display: block;
+    }
+  }
+}
