@@ -1,8 +1,13 @@
 .footer {
   font-size: 14px;
+  font-weight: 400;
 
   &__container {
     @include page-grid;
+
+    @include on-desktop {
+      row-gap: 87px;
+    }
   }
 
   &__head {
@@ -10,22 +15,133 @@
     grid-column: 1/-1;
     display: flex;
     justify-content: space-between;
+
+    @include on-tablet {
+      grid-column: 1/2;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    @include on-desktop {
+      margin: 0;
+    }
+  }
+
+  &__logo {
+    @include on-tablet {
+      margin-bottom: 62px;
+    }
+
+    img {
+      width: 63px;
+    }
   }
 
   &__icons {
     display: flex;
     align-items: center;
     gap: 20px;
+
+    @include on-tablet {
+      gap: 32px;
+    }
+  }
+
+  &__schedule {
+    margin-bottom: 40px;
+    padding-bottom: 70px;
+    column-gap: 20px;
+    grid-column: 1/-1;
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid rgba($color: $main-accent-color, $alpha: 0.5);
+
+    @include on-tablet {
+      grid-column: 2/-2;
+      column-gap: 30px;
+    }
+
+    @include on-desktop {
+      margin: 0;
+      padding: 0;
+      grid-column: 3/7;
+      border: 0;
+      position: relative;
+    }
+
+    &::after {
+      @include on-desktop {
+        content: '';
+        position: absolute;
+        width: 1px;
+        height: 100%;
+        right: -65px;
+        background: rgba($color: $main-accent-color, $alpha: 0.5);
+      }
+    }
   }
 
   .schedule__title {
     margin-bottom: 20px;
   }
 
+  .schedule__list {
+    margin-bottom: 20px;
+  }
+
   &__nav {
-    margin-top: 70px;
-    padding-top: 40px;
+    margin-bottom: 80px;
     grid-column: 1/-1;
-    border-top: 1px solid rgba($color: $main-accent-color, $alpha: 0.5);
+
+    @include on-tablet {
+      margin-bottom: 120px;
+      grid-column: 2/-2;
+    }
+
+    @include on-desktop {
+      margin: 0;
+      grid-column: 8/12;
+    }
+  }
+
+  .nav__list {
+    gap: 20px;
+
+    @include on-tablet {
+      column-gap: 30px;
+    }
+  }
+
+  .nav__item {
+    width: calc((100% - 20px) / 2);
+
+    @include on-tablet {
+      width: calc((100% - 30px) / 2);
+    }
+  }
+
+  .nav__link {
+    padding: 0;
+    font-size: 14px;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  &__link {
+    color: inherit;
+  }
+
+  &__bottom {
+    grid-column: 1/-1;
+    display: grid;
+    gap: 10px;
+    text-align: center;
+    font-size: 12px;
+
+    @include on-tablet {
+      display: flex;
+      justify-content: space-between;
+    }
   }
 }
