@@ -1,0 +1,113 @@
+.promo {
+  padding-top: 0;
+
+  &__content {
+    @include page-grid;
+
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    position: relative;
+  }
+
+  &__top-bar {
+    width: 60%;
+    position: absolute;
+    top: 9px;
+
+    @include on-tablet {
+      width: auto;
+      margin-top: 15px;
+      margin-bottom: 40px;
+      grid-column: 1/6;
+      grid-row: 1/1;
+      display: grid;
+      gap: 30px;
+      grid-template-columns: repeat(5, 1fr);
+      position: static;
+    }
+
+    @include on-desktop {
+      margin-bottom: 120px;
+      grid-template-columns: repeat(7, 1fr);
+      grid-column: 1/8;
+    }
+  }
+
+  .top-bar__logo {
+    @include on-tablet {
+      width: auto;
+      grid-column: 4/-1;
+    }
+
+    @include on-desktop {
+      grid-column: -3/-1;
+    }
+
+    img {
+      margin: 0 auto;
+      display: block;
+    }
+  }
+
+  &__title {
+    grid-column: 1/-1;
+    font-size: 45px;
+    text-transform: uppercase;
+
+    @include on-tablet {
+      grid-column: 1/4;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    @include on-desktop {
+      margin-bottom: 90px;
+      grid-column: 1/6;
+      font-size: 72px;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    display: block;
+    grid-column: 1/-1;
+
+    @include on-tablet {
+      margin: 0;
+      grid-column: 1/4;
+    }
+
+    @include on-desktop {
+      grid-column: 3/6;
+    }
+  }
+
+  &__photo {
+    margin-inline: -20px;
+    margin-bottom: 20px;
+    grid-column: 1/-1;
+    order: -1;
+    aspect-ratio: 725/655;
+    background-image: url(../images/build.jpg);
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    @include on-tablet {
+      width: calc(100% + 39px);
+      margin: 0;
+      aspect-ratio: 374/384;
+      grid-column: 4/-1;
+      grid-row: 1/4;
+      background-size: 126% auto;
+    }
+
+    @include on-desktop {
+      width: calc(100% + 55px);
+      grid-column: 6/-1;
+      aspect-ratio: 725/655;
+      background-size: 100% auto;
+    }
+  }
+}
