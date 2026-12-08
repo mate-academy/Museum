@@ -1,0 +1,113 @@
+.events {
+  @extend %container;
+
+  padding-top: 50px;
+
+  @include desktop {
+    padding-top: 200px;
+  }
+}
+
+.event {
+  margin-bottom: 40px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  @include desktop {
+    display: grid;
+    grid-template-columns: 670px 270px;
+    gap: 130px;
+    align-items: center;
+
+    margin-bottom: 105px;
+  }
+
+  &__picture {
+    overflow: hidden;
+    display: block;
+    aspect-ratio: 67 / 52;
+  }
+
+  &__image {
+    cursor: pointer;
+
+    @include hover(transform, scale(1.1));
+  }
+
+  &__info {
+    padding-top: 20px;
+
+    @include tablet {
+      max-width: 430px;
+    }
+
+    @include desktop {
+      padding: 0;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    gap: 26px;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+
+    font-size: 14px;
+    color: $c-gray;
+    text-transform: uppercase;
+
+    @include tablet {
+      justify-content: flex-start;
+    }
+  }
+
+  &__date {
+    font-weight: 700;
+    color: $c-green;
+  }
+
+  &__title {
+    margin-bottom: 10px;
+
+    font-family: $font-title;
+    font-size: 20px;
+    font-weight: 400;
+    white-space: nowrap;
+
+    &::after {
+      content: '';
+
+      display: inline-block;
+
+      width: 8px;
+      height: 8px;
+      margin-left: 10px;
+
+      background: $c-red;
+    }
+
+    @include desktop {
+      font-size: 36px;
+
+      &::after {
+        width: 15px;
+        height: 15px;
+        margin-left: 18px;
+      }
+    }
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 20px;
+    color: $c-gray;
+
+    @include desktop {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+}

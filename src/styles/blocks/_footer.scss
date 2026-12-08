@@ -1,0 +1,155 @@
+.footer {
+  @extend %container;
+
+  display: grid;
+  grid-template-areas:
+    'logo socials'
+    'schedule contacts'
+    'up up'
+    'nav nav'
+    'bottom bottom';
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 20px;
+
+  padding-block: 40px 30px;
+
+  font-size: 12px;
+  line-height: 18px;
+
+  @include tablet {
+    grid-template-areas:
+      'logo schedule contacts'
+      'socials schedule contacts'
+      '. nav nav'
+      'bottom bottom bottom';
+    grid-template-columns: 120px 1fr 1fr;
+  }
+
+  @include desktop {
+    grid-template:
+      'logo schedule contacts nav' auto
+      'socials schedule contacts nav' 1fr
+      'bottom bottom bottom bottom' auto / 170px 170px 205px 1fr;
+    gap: 30px;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  p {
+    margin-bottom: 20px;
+  }
+
+  &__logo {
+    grid-area: logo;
+    justify-self: start;
+  }
+
+  &__socials {
+    display: flex;
+    grid-area: socials;
+    gap: 20px;
+    place-self: start end;
+
+    @include tablet {
+      justify-self: start;
+    }
+  }
+
+  &__social {
+    width: 18px;
+    height: 18px;
+    background: $c-black;
+    mask: center / contain no-repeat;
+
+    @include hover(background-color, $c-red);
+
+    &--facebook {
+      mask-image: url('../images/facebook.svg');
+    }
+
+    &--instagram {
+      mask-image: url('../images/instagram.svg');
+    }
+  }
+
+  &__schedule {
+    grid-area: schedule;
+  }
+
+  &__contacts {
+    grid-area: contacts;
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+
+  &__link {
+    @include hover(color, $c-red);
+  }
+
+  &__up {
+    display: flex;
+    grid-area: up;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+
+    width: 36px;
+    height: 36px;
+    border: 1px solid $c-line;
+    border-radius: 50%;
+
+    @include hover(background-color, rgba($c-green, 0.15));
+
+    &::after {
+      @extend %arrow;
+
+      transform: translateY(2px) rotate(-45deg);
+    }
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: grid;
+    grid-area: nav;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    align-content: start;
+
+    padding-top: 25px;
+    border-top: 1px solid $c-line;
+
+    @include desktop {
+      grid-template-columns: 140px 1fr;
+      gap: 3px 30px;
+
+      padding: 0 0 0 65px;
+      border-top: 0;
+      border-left: 1px solid $c-line;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    grid-area: bottom;
+    flex-direction: column;
+    align-items: center;
+
+    font-size: 12px;
+
+    @include tablet {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    @include desktop {
+      margin-top: 40px;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+}
