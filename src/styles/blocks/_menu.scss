@@ -1,0 +1,112 @@
+.menu {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+
+  overflow-y: auto;
+
+  visibility: hidden;
+  opacity: 0;
+  background: rgba(0, 0, 0, 0.45);
+
+  transition:
+    opacity $duration,
+    visibility $duration;
+
+  &--open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &__panel {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 20px 10px;
+
+    padding: 16px 20px 30px 14px;
+
+    color: $c-white;
+
+    background: $c-green;
+
+    @include tablet {
+      grid-template-columns: 30px 1fr 1fr;
+      padding-left: 35px;
+    }
+
+    @include desktop {
+      grid-template-columns: 30px 575px 1fr;
+      gap: 0 50px;
+      padding: 36px 55px 36px 51px;
+    }
+  }
+
+  &__close {
+    position: relative;
+    width: 30px;
+    height: 30px;
+
+    @include hover(opacity, 0.6);
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      top: 14px;
+      left: 7px;
+      transform: rotate(45deg);
+
+      width: 17px;
+      height: 2px;
+
+      background: $c-white;
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    font-size: 16px;
+
+    @include desktop {
+      grid-template-columns: 170px 170px;
+      gap: 28px 30px;
+      font-size: 22px;
+    }
+  }
+
+  &__link {
+    @include hover(color, $c-red);
+  }
+
+  &__schedule {
+    display: grid;
+    grid-column: 2;
+    gap: 20px;
+    align-content: start;
+
+    font-size: 14px;
+    line-height: 21px;
+
+    @include tablet {
+      grid-column: 3;
+    }
+
+    @include desktop {
+      grid-template-columns: 170px 170px;
+      gap: 20px 30px;
+      padding-left: 100px;
+      border-left: 1px solid $c-line;
+    }
+  }
+
+  &__heading {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,70 @@
+.logo {
+  font-family: $font-title;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+
+  @include hover(color, $c-green);
+
+  @include desktop {
+    font-size: 36px;
+  }
+}
+
+.title {
+  margin-bottom: 30px;
+
+  font-family: $font-title;
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: center;
+
+  @include tablet {
+    text-align: left;
+  }
+
+  @include desktop {
+    margin-bottom: 60px;
+    font-size: 48px;
+  }
+}
+
+.button {
+  display: grid;
+  grid-template-columns: 1fr 50px;
+  align-items: center;
+
+  height: 50px;
+  border: 1px solid $c-green;
+
+  font-size: 14px;
+  text-align: center;
+  text-transform: uppercase;
+
+  transition:
+    color $duration,
+    background-color $duration;
+
+  &::after {
+    content: '›';
+
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+
+    font-size: 22px;
+    color: $c-white;
+
+    background: $c-green;
+  }
+
+  &:hover {
+    color: $c-white;
+    background-color: $c-green;
+  }
+
+  @include desktop {
+    grid-template-columns: 1fr 70px;
+    height: 70px;
+  }
+}
