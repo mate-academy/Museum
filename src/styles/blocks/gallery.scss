@@ -1,0 +1,127 @@
+.gallery {
+  padding-bottom: 100px;
+  overflow: hidden;
+
+  &__title {
+    margin-bottom: 40px;
+    font-family: Montserrat, sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 100%;
+    color: $color-text-h2-h3;
+    text-align: center;
+
+    @include on-tablet {
+      font-size: 48px;
+      text-align: left;
+      margin-bottom: 48px;
+    }
+
+    @include on-desktop {
+      margin-bottom: 56px;
+    }
+  }
+
+  &__track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    margin-right: -20px;
+    padding-right: 20px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include on-desktop {
+      @include page-grid;
+
+      transform: none !important;
+      transition: none;
+    }
+  }
+
+  &__slider {
+    overflow: visible;
+  }
+
+  &__slide {
+    flex: 0 0 280px;
+    height: 410px;
+    scroll-snap-align: start;
+    margin-bottom: 20px;
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      margin-bottom: 32px;
+      height: 543px;
+      flex: 0 0 340px;
+    }
+
+    @include on-desktop {
+      flex: none;
+      width: auto;
+
+      &:nth-of-type(1) {
+        grid-column: 1 / 5;
+        height: 450px;
+      }
+
+      &:nth-of-type(2) {
+        grid-column: 5 / 13;
+        height: 450px;
+      }
+
+      &:nth-of-type(3) {
+        grid-column: 1 / 9;
+        height: 360px;
+      }
+
+      &:nth-of-type(4) {
+        grid-column: 9 / 13;
+        height: 360px;
+      }
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    cursor: $custom-cursor, pointer;
+
+    @include hover(transform, scale(1.1));
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: $color-gray;
+    cursor: $custom-cursor, pointer;
+    transition: background-color $effectDuration ease;
+
+    &--active {
+      background-color: $color-accent;
+      @include hover(transform, scale(1.1));
+    }
+  }
+}

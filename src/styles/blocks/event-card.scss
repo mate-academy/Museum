@@ -1,0 +1,117 @@
+.event-card {
+  @include page-grid;
+
+  &__img-wrap {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+    overflow: hidden;
+
+    @include on-tablet {
+      margin-bottom: 40px;
+    }
+
+    @include on-desktop {
+      grid-column: 1 / 8;
+      margin-bottom: 0;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    object-position: top center;
+    cursor: $custom-cursor, pointer;
+
+    @include hover(transform, scale(1.1));
+
+    @include on-tablet {
+      height: 520px;
+    }
+  }
+
+  &__content {
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      grid-column: 1 / 5;
+    }
+
+    @include on-desktop {
+      grid-column: 9 / 13;
+      padding-top: 159px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 16px;
+    margin-bottom: 10px;
+
+    @include on-tablet {
+      font-size: 14px;
+      justify-content: flex-start;
+      margin-bottom: 30px;
+    }
+  }
+
+  &__type {
+    font-weight: 500;
+    line-height: 100%;
+    color: $color-text-h4;
+    text-transform: uppercase;
+
+    @include on-tablet {
+      padding-right: 20px;
+    }
+  }
+
+  &__date {
+    font-weight: 700;
+    color: $color-accent;
+    line-height: 150%;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Montserrat, sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 100%;
+    color: $color-text-h2-h3;
+    margin-bottom: 10px;
+
+    @include on-tablet {
+      font-size: 36px;
+      margin-bottom: 15px;
+      gap: 15px;
+    }
+
+    &::after {
+      content: '';
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      background-color: $color-orange;
+
+      @include on-tablet {
+        width: 15px;
+        height: 15px;
+      }
+    }
+  }
+
+  &__description {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 150%;
+    color: $color-text-h5;
+  }
+}

@@ -1,0 +1,151 @@
+.menu {
+  background-color: $color-accent;
+  color: $color-secondary;
+  font-family: 'IBM Plex Sans', sans-serif;
+  padding-top: 27px;
+  padding-bottom: 27px;
+  box-shadow: 0 100vh 0 100vh rgba(0, 0, 0, 0.5);
+
+  @include on-tablet {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  @include on-desktop {
+    padding-bottom: 48px;
+  }
+
+  &__content {
+    @include page-grid;
+
+    align-items: start;
+  }
+
+  &__top {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+
+    @include on-tablet {
+      grid-column: 1 / 4;
+      gap: 38px;
+      padding-right: 30px;
+      border-right: 1px solid rgba($color-secondary, 0.5);
+      height: 100%;
+    }
+
+    @include on-desktop {
+      grid-column: 1 / 7;
+      gap: 102px;
+    }
+  }
+
+  &__close {
+    flex-shrink: 0;
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-image: url(../images/ri-close-fill.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    cursor: $custom-cursor, pointer;
+
+    @include hover(transform, scale(1.1));
+  }
+
+  &__nav {
+    flex-grow: 1;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 28px;
+
+    @include on-tablet {
+      gap: 20px;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    color: $color-secondary;
+    text-decoration: none;
+    cursor: $custom-cursor, pointer;
+    @include hover(transform, scale(1.1));
+  }
+
+  &__divider {
+    grid-column: 1 / -1;
+    height: 1px;
+    width: 100%;
+    background-color: rgba($color-secondary, 0.5);
+    margin: 24px 0;
+
+    @include on-tablet {
+      display: none;
+    }
+  }
+
+  &__schedule {
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      grid-column: 4 / 7;
+    }
+
+    @include on-desktop {
+      grid-column: 8 / 13;
+    }
+  }
+
+  &__schedule-title {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 140%;
+    margin-bottom: 20px;
+  }
+
+  &__schedule-body {
+    @include on-tablet {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 30px;
+    }
+  }
+
+  &__schedule-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 150%;
+
+    @include on-tablet {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  &__schedule-note {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 150%;
+
+    strong {
+      font-weight: 600;
+    }
+  }
+}
