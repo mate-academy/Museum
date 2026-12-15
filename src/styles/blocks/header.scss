@@ -1,0 +1,168 @@
+.header {
+  position: relative;
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background-image: url(../images/Natsionalnij-hudozhnij-muzej-Ukrayini-Kiyiv-10-1800x1200.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+
+    @include on-tablet {
+      left: auto;
+      width: 50%;
+      height: 384px;
+    }
+
+    @include on-desktop {
+      width: 56%;
+      height: 655px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__main {
+    @include page-grid;
+
+    margin-top: 265px;
+    padding-bottom: 70px;
+
+    @include on-tablet {
+      margin-top: 60px;
+      padding-bottom: 90px;
+    }
+
+    @include on-desktop {
+      margin-top: 136px;
+      padding-bottom: 200px;
+    }
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+    font-family: Montserrat, sans-serif;
+    font-weight: 700;
+    font-size: 45px;
+    line-height: 100%;
+    text-align: center;
+    text-transform: uppercase;
+    color: $color-primary;
+    margin-bottom: 20px;
+
+    @include on-tablet {
+      grid-column: 1 / 4;
+      margin-bottom: 38px;
+      font-size: 54px;
+      line-height: 120%;
+      text-align: left;
+    }
+
+    @include on-desktop {
+      grid-column: 1 / 6;
+      margin-bottom: 38px;
+      font-size: 72px;
+      line-height: 120%;
+      padding-bottom: 90px;
+    }
+  }
+
+  &__btn {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    height: 50px;
+    border: 1px solid $color-accent;
+    text-decoration: none;
+    cursor: $custom-cursor, pointer;
+
+    @include on-tablet {
+      grid-column: 1 / 4;
+      height: 70px;
+    }
+
+    @include on-desktop {
+      grid-column: 3 / 6;
+    }
+  }
+
+  &__btn-text {
+    flex-grow: 1;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    text-align: center;
+    text-transform: uppercase;
+    color: $color-text-h2-h3;
+    @include hover(transform, scale(1.05));
+  }
+
+  &__btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 100%;
+    background-color: $color-accent;
+
+    &:hover,
+    &:focus {
+      background-color: $color-orange;
+    }
+
+    @include on-tablet {
+      width: 70px;
+    }
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid $color-secondary;
+      border-right: 2px solid $color-secondary;
+      transform: rotate(45deg);
+      margin-left: -3px;
+    }
+  }
+
+  &__events-link {
+    display: none;
+
+    @include on-desktop {
+      grid-column: 1 /2;
+      display: flex;
+      flex-direction: column-reverse;
+      place-self: end center;
+      gap: 20px;
+      text-decoration: none;
+      cursor: $custom-cursor, pointer;
+      @include hover(transform, scale(1.05));
+    }
+  }
+
+  &__events-text {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 100%;
+    text-transform: uppercase;
+    color: $color-text-h2-h3;
+  }
+
+  &__events-line {
+    width: 1px;
+    height: 70px;
+    background-color: $color-accent;
+  }
+}
