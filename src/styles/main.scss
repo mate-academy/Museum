@@ -1,7 +1,509 @@
-@import 'utils';
-@import 'fonts';
-@import 'typography';
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: $c-gray;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: #fff;
+  color: #0f0e08;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HEADER */
+
+.header {
+  &__menu-button {
+    position: fixed;
+    z-index: 5;
+    top: 39px;
+    left: 55px;
+    display: flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  &__menu-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+}
+
+body.menu-open .header__menu-button {
+  visibility: hidden;
+}
+
+/* NAVIGATION */
+
+.navigation {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+
+  &::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    content: '';
+  }
+
+  &__panel {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: min(1280px, 100vw);
+    height: 773px;
+    margin-left: auto;
+    overflow: hidden;
+    background: transparent;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+  }
+
+  &__top {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 233px;
+    background: #1a5a4c;
+    color: #fff;
+  }
+
+  &__close {
+    position: absolute;
+    top: 40px;
+    left: 56px;
+    display: flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    img {
+      display: block;
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+  }
+
+  &__links {
+    position: absolute;
+    top: 40px;
+    left: 182px;
+    display: grid;
+    grid-template-columns: 200px 168px;
+    width: 368px;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  &__link {
+    display: block;
+    width: fit-content;
+    max-width: 169px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+
+  &__divider {
+    position: absolute;
+    top: 40px;
+    left: 652px;
+    width: 1px;
+    height: 145px;
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  &__schedule {
+    position: absolute;
+    top: 40px;
+    left: 755px;
+    display: grid;
+    grid-template-columns: 170px 170px;
+    width: 370px;
+    column-gap: 30px;
+  }
+
+  &__schedule-title {
+    min-height: 20px;
+    margin: 0 0 20px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.41;
+  }
+
+  &__schedule-title--empty {
+    visibility: hidden;
+  }
+
+  &__schedule-list {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    p {
+      margin: 0 0 2px;
+    }
+
+    strong {
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+}
+
+.navigation.is-open {
+  visibility: visible;
+  opacity: 1;
+
+  .navigation__panel {
+    transform: translateX(0);
+  }
+}
+
+/* HERO */
+
+.hero {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 773px;
+  overflow: hidden;
+  background: #fff;
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__title {
+    position: absolute;
+    top: 206px;
+    left: 55px;
+    width: 470px;
+    margin: 0;
+    color: #000;
+    font-family: Montserrat, sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__events {
+    position: absolute;
+    top: 522px;
+    left: 55px;
+    width: 70px;
+    height: 133px;
+  }
+
+  &__events-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #687480;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    transform: rotate(-90deg);
+    transform-origin: left top;
+  }
+
+  &__events-line {
+    position: absolute;
+    top: 63px;
+    left: 6px;
+    width: 1px;
+    height: 70px;
+    background: #1a5a4c;
+  }
+
+  &__tickets {
+    position: absolute;
+    top: 467px;
+    left: 256px;
+    display: flex;
+    width: 269px;
+    height: 70px;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #1a5a4c;
+    background: #fff;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background: #f0f5f3;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1a5a4c;
+      outline-offset: 4px;
+    }
+  }
+
+  &__tickets-text {
+    margin-left: 68px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  &__tickets-icon {
+    display: flex;
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-right: -1px;
+    background: #1a5a4c;
+
+    img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+  }
+
+  &__image-wrapper {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 725px;
+    height: 655px;
+    overflow: hidden;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .header__menu-button {
+    top: 32px;
+    left: 32px;
+  }
+
+  .navigation {
+    &__panel {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+    }
+
+    &__top {
+      position: relative;
+      min-height: 420px;
+      height: auto;
+      padding: 100px 32px 35px;
+    }
+
+    &__close {
+      top: 35px;
+      left: 32px;
+    }
+
+    &__links {
+      position: static;
+      grid-template-columns: 1fr 1fr;
+      width: 50%;
+    }
+
+    &__divider {
+      display: none;
+    }
+
+    &__schedule {
+      position: static;
+      grid-template-columns: 1fr 1fr;
+      width: 50%;
+      gap: 15px;
+    }
+  }
+
+  .hero {
+    position: relative;
+    height: 600px;
+
+    &__title {
+      top: 206px;
+      left: 32px;
+      width: 420px;
+      font-size: 60px;
+    }
+
+    &__image-wrapper {
+      width: 58%;
+      height: 500px;
+    }
+
+    &__tickets {
+      top: 467px;
+      left: 180px;
+    }
+
+    &__events {
+      top: 522px;
+      left: 32px;
+    }
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  .header__menu-button {
+    top: 24px;
+    left: 20px;
+  }
+
+  .navigation {
+    &__top {
+      min-height: 100vh;
+      padding: 90px 24px 35px;
+    }
+
+    &__close {
+      top: 30px;
+      left: 24px;
+    }
+
+    &__links {
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 25px 15px;
+      margin-bottom: 45px;
+    }
+
+    &__column {
+      gap: 25px;
+    }
+
+    &__link {
+      font-size: 18px;
+    }
+
+    &__schedule {
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 20px;
+    }
+
+    &__schedule-list {
+      font-size: 12px;
+    }
+
+    &__schedule-title {
+      font-size: 13px;
+    }
+  }
+
+  .hero {
+    height: 750px;
+
+    &__image-wrapper {
+      top: 0;
+      width: 100%;
+      height: 390px;
+    }
+
+    &__title {
+      top: 410px;
+      left: 20px;
+      width: calc(100% - 40px);
+      font-size: clamp(38px, 10vw, 52px);
+    }
+
+    &__tickets {
+      top: 570px;
+      left: 20px;
+      width: 269px;
+    }
+
+    &__events {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .navigation {
+    &__schedule {
+      grid-template-columns: 1fr;
+    }
+  }
 }

@@ -1,1 +1,48 @@
-'use strict';
+
+import '../styles/main.scss';
+
+const menuButton = document.querySelector('.header__menu-button');
+const closeButton = document.querySelector('.navigation__close');
+const navigation = document.querySelector('.navigation');
+const navigationLinks = document.querySelectorAll('.navigation__link');
+
+function openMenu() {
+  navigation.classList.add('is-open');
+  navigation.setAttribute('aria-hidden', 'false');
+  menuButton.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('menu-open');
+
+  closeButton.focus();
+}
+
+function closeMenu() {
+  navigation.classList.remove('is-open');
+  navigation.setAttribute('aria-hidden', 'true');
+  menuButton.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('menu-open');
+
+  menuButton.focus();
+}
+
+menuButton.addEventListener('click', openMenu);
+
+closeButton.addEventListener('click', closeMenu);
+
+navigationLinks.forEach((link) => {
+  link.addEventListener('click', closeMenu);
+});
+
+navigation.addEventListener('click', (event) => {
+  if (event.target === navigation) {
+    closeMenu();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (
+    event.key === 'Escape'
+    && navigation.classList.contains('is-open')
+  ) {
+    closeMenu();
+  }
+});
