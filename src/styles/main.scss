@@ -40,7 +40,7 @@ a {
 .header {
   &__menu-button {
     position: fixed;
-    z-index: 5;
+    z-index: 10001;
     top: 39px;
     left: 55px;
     display: flex;
@@ -65,7 +65,151 @@ body.menu-open .header__menu-button {
   visibility: hidden;
 }
 
-/* NAVIGATION */
+/* HERO */
+
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  height: 773px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__title {
+    position: absolute;
+    top: 206px;
+    left: 55px;
+    width: 470px;
+    height: 172px;
+    margin: 0;
+    color: #000;
+    font-family: Montserrat, sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  &__events {
+    position: absolute;
+    top: 522px;
+    left: 55px;
+    width: 70px;
+    height: 133px;
+  }
+
+  &__events-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #687480;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    transform: rotate(-90deg);
+    transform-origin: left top;
+  }
+
+  &__events-line {
+    position: absolute;
+    top: 63px;
+    left: 6px;
+    display: block;
+    width: 1px;
+    height: 70px;
+  }
+
+  &__tickets {
+    position: absolute;
+    top: 467px;
+    left: 256px;
+    display: flex;
+    width: 269px;
+    height: 70px;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #1a5a4c;
+    background: #fff;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background: #f0f5f3;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1a5a4c;
+      outline-offset: 4px;
+    }
+  }
+
+  &__tickets-text {
+    margin-left: 68px;
+    color: #0f0e08;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  &__tickets-icon {
+    display: flex;
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-right: -1px;
+    background: #1a5a4c;
+
+    img {
+      display: block;
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+  }
+
+  &__image-wrapper {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 725px;
+    height: 655px;
+    overflow: hidden;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  &__logo {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    left: 555px;
+    display: block;
+    width: 170px;
+    height: 72px;
+    object-fit: contain;
+  }
+}
+
+/* MENU */
 
 .navigation {
   position: fixed;
@@ -98,6 +242,18 @@ body.menu-open .header__menu-button {
     background: transparent;
     transform: translateX(100%);
     transition: transform 0.4s ease;
+  }
+
+  /* ГОЛОВНИЙ БЛОК ВСЕРЕДИНІ МЕНЮ */
+
+  .hero--menu {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 773px;
+    margin: 0;
   }
 
   &__top {
@@ -220,142 +376,42 @@ body.menu-open .header__menu-button {
   }
 }
 
-/* HERO */
-
-.hero {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 773px;
-  overflow: hidden;
-  background: #fff;
-
-  &__content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-  }
-
-  &__title {
-    position: absolute;
-    top: 206px;
-    left: 55px;
-    width: 470px;
-    margin: 0;
-    color: #000;
-    font-family: Montserrat, sans-serif;
-    font-size: 72px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  &__events {
-    position: absolute;
-    top: 522px;
-    left: 55px;
-    width: 70px;
-    height: 133px;
-  }
-
-  &__events-label {
-    position: absolute;
-    top: 0;
-    left: 0;
-    color: #687480;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-    transform: rotate(-90deg);
-    transform-origin: left top;
-  }
-
-  &__events-line {
-    position: absolute;
-    top: 63px;
-    left: 6px;
-    width: 1px;
-    height: 70px;
-    background: #1a5a4c;
-  }
-
-  &__tickets {
-    position: absolute;
-    top: 467px;
-    left: 256px;
-    display: flex;
-    width: 269px;
-    height: 70px;
-    align-items: center;
-    justify-content: space-between;
-    border: 1px solid #1a5a4c;
-    background: #fff;
-    transition: background-color 0.3s ease;
-
-    &:hover {
-      background: #f0f5f3;
-    }
-
-    &:focus-visible {
-      outline: 2px solid #1a5a4c;
-      outline-offset: 4px;
-    }
-  }
-
-  &__tickets-text {
-    margin-left: 68px;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1;
-  }
-
-  &__tickets-icon {
-    display: flex;
-    width: 70px;
-    height: 70px;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    margin-right: -1px;
-    background: #1a5a4c;
-
-    img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-    }
-  }
-
-  &__image-wrapper {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 725px;
-    height: 655px;
-    overflow: hidden;
-  }
-
-  &__image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-
-    &:hover {
-      transform: scale(1.03);
-    }
-  }
-}
-
 /* TABLET */
 
 @media (max-width: 900px) {
   .header__menu-button {
     top: 32px;
     left: 32px;
+  }
+
+  .hero {
+    height: 600px;
+
+    &__title {
+      top: 206px;
+      left: 32px;
+      width: 420px;
+      font-size: 60px;
+    }
+
+    &__image-wrapper {
+      width: 58%;
+      height: 500px;
+    }
+
+    &__logo {
+      left: 45%;
+    }
+
+    &__tickets {
+      top: 467px;
+      left: 180px;
+    }
+
+    &__events {
+      top: 522px;
+      left: 32px;
+    }
   }
 
   .navigation {
@@ -365,10 +421,14 @@ body.menu-open .header__menu-button {
       overflow-y: auto;
     }
 
+    .hero--menu {
+      height: 773px;
+    }
+
     &__top {
-      position: relative;
+      position: absolute;
       min-height: 420px;
-      height: auto;
+      height: 420px;
       padding: 100px 32px 35px;
     }
 
@@ -394,33 +454,6 @@ body.menu-open .header__menu-button {
       gap: 15px;
     }
   }
-
-  .hero {
-    position: relative;
-    height: 600px;
-
-    &__title {
-      top: 206px;
-      left: 32px;
-      width: 420px;
-      font-size: 60px;
-    }
-
-    &__image-wrapper {
-      width: 58%;
-      height: 500px;
-    }
-
-    &__tickets {
-      top: 467px;
-      left: 180px;
-    }
-
-    &__events {
-      top: 522px;
-      left: 32px;
-    }
-  }
 }
 
 /* MOBILE */
@@ -431,9 +464,54 @@ body.menu-open .header__menu-button {
     left: 20px;
   }
 
+  .hero {
+    height: 750px;
+
+    &__image-wrapper {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 390px;
+    }
+
+    &__logo {
+      top: 15px;
+      left: 20px;
+      width: 130px;
+      height: auto;
+    }
+
+    &__title {
+      top: 410px;
+      left: 20px;
+      width: calc(100% - 40px);
+      height: auto;
+      font-size: clamp(38px, 10vw, 52px);
+    }
+
+    &__tickets {
+      top: 570px;
+      left: 20px;
+      width: 269px;
+    }
+
+    &__events {
+      display: none;
+    }
+  }
+
   .navigation {
+    &__panel {
+      height: 100%;
+    }
+
+    .hero--menu {
+      height: 750px;
+    }
+
     &__top {
       min-height: 100vh;
+      height: auto;
       padding: 90px 24px 35px;
     }
 
@@ -443,6 +521,7 @@ body.menu-open .header__menu-button {
     }
 
     &__links {
+      display: grid;
       grid-template-columns: 1fr 1fr;
       width: 100%;
       gap: 25px 15px;
@@ -469,33 +548,6 @@ body.menu-open .header__menu-button {
 
     &__schedule-title {
       font-size: 13px;
-    }
-  }
-
-  .hero {
-    height: 750px;
-
-    &__image-wrapper {
-      top: 0;
-      width: 100%;
-      height: 390px;
-    }
-
-    &__title {
-      top: 410px;
-      left: 20px;
-      width: calc(100% - 40px);
-      font-size: clamp(38px, 10vw, 52px);
-    }
-
-    &__tickets {
-      top: 570px;
-      left: 20px;
-      width: 269px;
-    }
-
-    &__events {
-      display: none;
     }
   }
 }
