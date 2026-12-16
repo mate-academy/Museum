@@ -1,0 +1,109 @@
+.footer {
+  &__content {
+    // @include page-grid();
+    @include responsive(padding-inline, 20px, 32px, 55px);
+    @include responsive(padding-block, 50px 50px, 51px 36px, 47px 35px);
+  }
+
+  &__icons {
+    display: flex;
+
+    @include responsive(justify-content, space-between, start, start);
+    @include responsive(margin-bottom, 40px, 0, 0);
+
+    align-items: center;
+
+    @include on-tablet {
+      flex-direction: column;
+      gap: 62px;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-self: flex-start;
+
+    width: 62.9px;
+    height: 72px;
+
+    object-fit: cover;
+    background-image: url('../images/footer/NAMU-logo.svg');
+    background-repeat: no-repeat;
+
+    @include hover(transform, scale($logo-hover-scale));
+  }
+
+  &__icon {
+    display: flex;
+    width: 24px;
+    height: 24px;
+  }
+
+  &__socials {
+    display: flex;
+
+    @include responsive(gap, 20px, 32px, 22px);
+
+    @include on-tablet {
+      align-self: flex-start;
+    }
+  }
+
+  &__grafic {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @include responsive(margin-bottom, 0, 64px, 0);
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+
+    p {
+      margin-bottom: 20px;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+
+    aspect-ratio: 1 / 1;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 20px;
+    border: 1px solid $c-dark-green;
+    border-radius: 50%;
+
+    @include on-tablet {
+      display: none;
+    }
+  }
+
+  &__go-back {
+    width: 10px;
+    height: 12px;
+    background-image: url('../images/footer/go-back.svg');
+  }
+}
+
+.icon--facebook {
+  background-image: url('../images/footer/facebook-logo.svg');
+
+  @include hover(transform, scale($icon-hover-scale));
+}
+
+.icon--instagram {
+  background-image: url('../images/footer/instagram-logo.svg');
+
+  @include hover(transform, scale($icon-hover-scale));
+}

@@ -1,0 +1,51 @@
+.gallery {
+  @include responsive(padding-left, 20px, 34px, 0);
+  @include responsive(margin-bottom, 100px, 92px, 200px);
+
+  &__slider {
+    scrollbar-width: none;
+    overflow: auto hidden;
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__slides {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__slide-link {
+    img {
+      @include responsive(height, 410px, 543px, 543px);
+
+      object-fit: cover;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__dot {
+    aspect-ratio: 1 / 1;
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background-color: $c-grey2;
+
+    &:hover {
+      background-color: $c-dark-green;
+    }
+  }
+}
