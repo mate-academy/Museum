@@ -216,7 +216,7 @@ body.menu-open .header__menu-button {
   z-index: 9999;
   inset: 0;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   visibility: hidden;
   opacity: 0;
   transition:
@@ -234,37 +234,29 @@ body.menu-open .header__menu-button {
   &__panel {
     position: relative;
     z-index: 1;
-    flex-shrink: 0;
-    width: min(1280px, 100vw);
-    height: 773px;
-    margin-left: auto;
-    overflow: hidden;
-    background: transparent;
-    transform: translateX(100%);
+    width: 100%;
+    height: 233px;
+    margin-inline: auto;
+    transform: translateY(-100%);
     transition: transform 0.4s ease;
   }
 
-  /* ГОЛОВНИЙ БЛОК ВСЕРЕДИНІ МЕНЮ */
-
-  .hero--menu {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 773px;
-    margin: 0;
-  }
-
   &__top {
-    position: absolute;
-    z-index: 3;
-    top: 0;
-    left: 0;
+    position: relative;
     width: 100%;
     height: 233px;
     background: #1a5a4c;
     color: #fff;
+  }
+
+  /* Центрований контейнер вмісту меню */
+
+  &__content {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    height: 100%;
+    margin: 0 auto;
   }
 
   &__close {
@@ -372,7 +364,7 @@ body.menu-open .header__menu-button {
   opacity: 1;
 
   .navigation__panel {
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 
@@ -416,18 +408,14 @@ body.menu-open .header__menu-button {
 
   .navigation {
     &__panel {
-      width: 100%;
-      height: 100%;
-      overflow-y: auto;
-    }
-
-    .hero--menu {
-      height: 773px;
+      height: 420px;
     }
 
     &__top {
-      position: absolute;
-      min-height: 420px;
+      height: 420px;
+    }
+
+    &__content {
       height: 420px;
       padding: 100px 32px 35px;
     }
@@ -441,6 +429,7 @@ body.menu-open .header__menu-button {
       position: static;
       grid-template-columns: 1fr 1fr;
       width: 50%;
+      margin-bottom: 30px;
     }
 
     &__divider {
@@ -450,7 +439,7 @@ body.menu-open .header__menu-button {
     &__schedule {
       position: static;
       grid-template-columns: 1fr 1fr;
-      width: 50%;
+      width: 100%;
       gap: 15px;
     }
   }
@@ -502,14 +491,16 @@ body.menu-open .header__menu-button {
 
   .navigation {
     &__panel {
-      height: 100%;
-    }
-
-    .hero--menu {
-      height: 750px;
+      height: 100vh;
+      overflow-y: auto;
     }
 
     &__top {
+      min-height: 100vh;
+      height: auto;
+    }
+
+    &__content {
       min-height: 100vh;
       height: auto;
       padding: 90px 24px 35px;
