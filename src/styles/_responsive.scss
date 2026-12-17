@@ -1,3 +1,4 @@
+
 /* TABLET */
 
 @media (max-width: 900px) {
@@ -12,18 +13,20 @@
     &__title {
       top: 206px;
       left: 32px;
-      width: 420px;
-      font-size: 60px;
+      width: calc(48% - 32px);
+      height: auto;
+      font-size: clamp(38px, 6vw, 54px);
+      line-height: 1.2;
     }
 
     &__image-wrapper {
-      width: 58%;
+      width: 52%;
       height: 500px;
     }
 
     &__logo-link {
       top: 15px;
-      right: 20px;
+      right: calc(52% + 20px);
       left: auto;
       width: 220px;
       height: 72px;
@@ -31,7 +34,7 @@
 
     &__tickets {
       top: 467px;
-      left: 180px;
+      left: 32px;
     }
 
     &__events {
@@ -263,17 +266,20 @@
       top: auto;
       left: auto;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       width: calc(100% - 48px);
       margin: 0 0 28px 48px;
       gap: 16px;
     }
 
     &__column {
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
     &__link {
+      max-width: 100%;
       font-size: 18px;
       line-height: 1.2;
     }
@@ -285,9 +291,18 @@
     &__schedule {
       position: static;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       width: 100%;
       gap: 20px;
+    }
+
+    &__schedule-title {
+      font-size: 14px;
+    }
+
+    &__schedule-list {
+      font-size: 14px;
+      line-height: 1.5;
     }
   }
 }
@@ -329,12 +344,14 @@
       width: calc(100% - 40px);
       height: auto;
       font-size: clamp(38px, 10vw, 52px);
+      text-align: center;
     }
 
     &__tickets {
       top: 570px;
-      left: 20px;
+      left: 50%;
       width: 269px;
+      transform: translateX(-50%);
     }
 
     &__events {
@@ -511,32 +528,47 @@
 
     &__top {
       display: grid;
-      grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1fr);
-      gap: 30px 10px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 30px 20px;
       height: auto;
     }
 
+    /* Логотип і соцмережі в одному рядку */
     &__brand {
       position: relative;
-      grid-column: 1;
+      display: flex;
+      grid-column: 1 / -1;
       grid-row: 1;
-      width: 80px;
-      height: 145px;
+      width: 100%;
+      height: 72px;
+      align-items: center;
     }
 
     &__logo-link {
-      top: 0;
-      left: 0;
+      position: relative;
+      top: auto;
+      left: auto;
+      display: block;
+      flex: 0 0 62.9px;
+      width: 62.9px;
+      height: 72px;
     }
 
     &__socials {
-      top: 100px;
-      left: 0;
-      flex-wrap: wrap;
-      gap: 10px;
-      width: 80px;
+      position: static;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      width: auto;
+      margin-left: 25px;
+      gap: 14px;
     }
 
+    &__socials a {
+      flex: 0 0 24px;
+    }
+
+    /* Інформаційні блоки */
     &__schedule {
       position: relative;
       top: auto;
@@ -561,12 +593,15 @@
       display: none;
     }
 
+    /* Навігаційні посилання внизу */
     &__links {
       position: relative;
       top: auto;
       left: auto;
-      grid-column: 2;
-      grid-row: 1;
+      grid-column: 1;
+      grid-row: 4;
+      display: flex;
+      flex-direction: column;
       width: 100%;
       font-size: 12px;
       gap: 16px;
@@ -576,8 +611,10 @@
       position: relative;
       top: auto;
       left: auto;
-      grid-column: 3;
-      grid-row: 1;
+      grid-column: 2;
+      grid-row: 4;
+      display: flex;
+      flex-direction: column;
       width: 100%;
       font-size: 12px;
       gap: 16px;
@@ -622,13 +659,15 @@
       top: auto;
       left: auto;
       display: grid;
-      grid-template-columns: 1fr;
-      width: calc(100% - 48px);
-      margin: 0 0 24px 48px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: calc(100% - 40px);
+      margin: 0 0 24px 40px;
       gap: 14px;
     }
 
     &__column {
+      display: flex;
+      flex-direction: column;
       gap: 14px;
     }
 
@@ -645,14 +684,14 @@
     &__schedule {
       position: static;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       width: 100%;
-      gap: 16px;
+      gap: 12px;
     }
 
     &__schedule-title {
       margin-bottom: 8px;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     &__schedule-title--empty {
@@ -660,8 +699,8 @@
     }
 
     &__schedule-list {
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 14px;
+      line-height: 1.5;
     }
   }
 }
