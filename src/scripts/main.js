@@ -52,11 +52,6 @@ const subscriptionForm = document.querySelector('.subscription__form');
 subscriptionForm.addEventListener('submit', (event) => {
   event.preventDefault();
   subscriptionForm.reset();
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth',
-  });
 });
 
 // Кнопка повернення нагору
