@@ -1,3 +1,4 @@
+
 .header {
   &__menu-button {
     position: fixed;
@@ -31,4 +32,63 @@
 
 body.menu-open .header__menu-button {
   visibility: hidden;
+}
+
+.back-to-top {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .header__menu-button {
+    top: 24px;
+    left: 20px;
+    z-index: 10001;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .header__menu-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .back-to-top {
+    position: fixed;
+    z-index: 9998;
+    right: 20px;
+    bottom: 24px;
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #1a5a4c;
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease,
+      background-color 0.3s ease;
+
+    &:hover {
+      background: #124638;
+    }
+
+    &.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
 }

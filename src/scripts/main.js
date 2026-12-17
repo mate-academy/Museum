@@ -1,3 +1,4 @@
+
 import '../styles/main.scss';
 
 const menuButton = document.querySelector('.header__menu-button');
@@ -51,8 +52,35 @@ const subscriptionForm = document.querySelector('.subscription__form');
 subscriptionForm.addEventListener('submit', (event) => {
   event.preventDefault();
   subscriptionForm.reset();
+
   window.scrollTo({
     top: 0,
     behavior: 'smooth',
   });
 });
+
+// Кнопка повернення нагору
+const backToTopButton = document.querySelector('.back-to-top');
+
+function updateBackToTopButton() {
+  const isMobile = window.matchMedia('(max-width: 640px)').matches;
+  const shouldShow = isMobile && window.scrollY > 300;
+
+  backToTopButton.classList.toggle('is-visible', shouldShow);
+  backToTopButton.setAttribute('aria-hidden', String(!shouldShow));
+}
+
+window.addEventListener('scroll', updateBackToTopButton, {
+  passive: true,
+});
+
+window.addEventListener('resize', updateBackToTopButton);
+
+backToTopButton.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  });
+});
+
+updateBackToTopButton();
