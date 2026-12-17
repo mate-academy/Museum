@@ -1,4 +1,3 @@
-
 import '../styles/main.scss';
 
 const menuButton = document.querySelector('.header__menu-button');
@@ -45,4 +44,15 @@ document.addEventListener('keydown', (event) => {
   ) {
     closeMenu();
   }
+});
+
+const subscriptionForm = document.querySelector('.subscription__form');
+
+subscriptionForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  subscriptionForm.reset();
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  });
 });

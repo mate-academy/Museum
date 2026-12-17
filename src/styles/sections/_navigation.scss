@@ -1,0 +1,162 @@
+.navigation {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+
+  &::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    content: '';
+  }
+
+  &__panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 233px;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  &__top {
+    position: relative;
+    width: 100%;
+    height: 233px;
+    background: #1a5a4c;
+    color: #fff;
+  }
+
+  &__content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+  }
+
+  &__close {
+    position: absolute;
+    top: 40px;
+    left: 56px;
+    display: flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.65;
+    }
+
+    img {
+      display: block;
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+  }
+
+  &__links {
+    position: absolute;
+    top: 40px;
+    left: 182px;
+    display: grid;
+    grid-template-columns: 200px 168px;
+    width: 368px;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  &__link {
+    display: block;
+    width: fit-content;
+    max-width: 169px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.75;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+
+  &__divider {
+    position: absolute;
+    top: 40px;
+    left: 652px;
+    width: 1px;
+    height: 145px;
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  &__schedule {
+    position: absolute;
+    top: 40px;
+    left: 755px;
+    display: grid;
+    grid-template-columns: 170px 170px;
+    width: 370px;
+    column-gap: 30px;
+  }
+
+  &__schedule-title {
+    min-height: 20px;
+    margin: 0 0 20px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.41;
+  }
+
+  &__schedule-title--empty {
+    visibility: hidden;
+  }
+
+  &__schedule-list {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    p {
+      margin: 0 0 2px;
+    }
+
+    strong {
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+}
+
+.navigation.is-open {
+  visibility: visible;
+  opacity: 1;
+
+  .navigation__panel {
+    transform: translateY(0);
+  }
+}
