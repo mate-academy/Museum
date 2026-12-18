@@ -1,0 +1,70 @@
+
+
+.menu {
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 1;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  color: $c-white;
+
+  visibility: hidden;
+  opacity: 0;
+  background-color: $c-dark-green;
+  box-shadow: 0 0 0 100vh rgba(0, 0, 0, 0.5);
+
+  transition: opacity 0.3s;
+
+  &:target {
+    pointer-events: all;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: row;
+
+    @include responsive(gap, 28px, 38px, 102px);
+  }
+
+  &__close-icon {
+    @include icon(24px);
+
+    background-image: url('../images/closing-icon.svg');
+
+    @include hover(transform, scale($icon-hover-scale));
+  }
+
+  &__information {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    font-size: 14px;
+    line-height: 150%;
+  }
+
+  &__grafic {
+    & ul {
+      padding: 0;
+      list-style: none;
+    }
+  }
+
+  &__devider-line {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.5);
+
+    @include on-tablet {
+      width: 1px;
+      height: 145px;
+    }
+  }
+}
+

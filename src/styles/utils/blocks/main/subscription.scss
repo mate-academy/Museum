@@ -1,0 +1,56 @@
+.subscription {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('../images/subscription-bg-image.jpg');
+  background-position: center;
+  background-size: cover;
+
+  @include responsive(height, 386px, 380px, 550px);
+
+  &__text {
+    @include responsive(margin-block, 20px 50px, 16px 64px, 16px 72px);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: row;
+
+    @include responsive(width, 280px, 460px, 570px);
+    @include responsive(gap, 0, 16px, 30px);
+  }
+
+  &__input {
+    justify-content: center;
+    width: 100%;
+
+    @include responsive(padding-left, 24px, 24px, 32px);
+    @include responsive(height, 50px, 70px, 70px);
+
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px $c-white inset;
+
+      -webkit-text-fill-color: $c-black;
+    }
+  }
+
+  &__button {
+    @include responsive(width, 50px, 70px, 70px);
+
+    aspect-ratio: 1 / 1;
+    border: none;
+
+    background-color: $c-orange;
+    background-image: url('../images/form-button-bg.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+
+    @include hover(transform, scale($subscription-button-hover-scale));
+  }
+}

@@ -1,3 +1,150 @@
+@mixin heading1-section() {
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+
+  @include responsive(font-size, 45px, 54px, 72px);
+
+  line-height: 100%;
+}
+
+@mixin heading2-section() {
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+
+  @include responsive(font-size, 36px, 48px, 48px);
+
+  line-height: 100%;
+}
+
+@mixin heading3-card($color: $c-black) {
+  font-family: Montserrat, sans-serif;
+  font-weight: 400;
+
+  @include responsive(font-size, 28px, 36px, 36px);
+
+  line-height: 100%;
+  color: $color;
+}
+
+@mixin button-text {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+@mixin text-event-small($color: $c-grey) {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+
+  @include responsive(font-size, 16px, 14px, 14px);
+
+  line-height: 150%;
+  color: $color;
+}
+
+@mixin text-label($color: $c-grey) {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 100%;
+  color: $color;
+  text-transform: uppercase;
+}
+
+@mixin text-date {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 150%;
+  color: $c-dark-green;
+}
+
+@mixin menu-nav-item($color: $c-white) {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+
+  @include responsive(font-size, 16px, 16px, 22px);
+
+  line-height: 100%;
+  color: $color;
+}
+
 h1 {
   @extend %h1;
+
+  @include heading1-section;
+}
+
+.header {
+  @include button-text;
+}
+
+.menu {
+  .nav__list {
+    @include menu-nav-item;
+  }
+
+  p {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 141%;
+  }
+
+  &__grafic {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 150%;
+  }
+}
+
+.main {
+  font-family:
+    "IBM Plex Sans",
+    sans-serif;
+  font-weight: 300;
+  line-height: 150%;
+
+  h2 {
+    @include heading2-section;
+  }
+
+  h3 {
+    @include heading3-card;
+  }
+}
+
+.event {
+  &__description {
+    @include text-event-small;
+  }
+
+  &__category {
+    @include text-label;
+  }
+
+  &__date {
+    @include text-date;
+  }
+}
+
+.lection {
+  &__date {
+    @include text-date;
+  }
+}
+
+.subscription {
+  color: $c-white;
+}
+
+.footer {
+  font-family:
+    "IBM Plex Sans",
+    sans-serif;
+  font-size: 14px;
+
+  &__nav,
+  &__contacrts {
+    font-weight: 400;
+  }
 }

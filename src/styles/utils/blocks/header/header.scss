@@ -1,0 +1,77 @@
+.header {
+  &__image-wrapper {
+    @include responsive(height, 300px, 384px, 655px);
+    @include responsive(margin-inline, -20px, 0 -34px, 0 -55px);
+  }
+
+  &__image-meseum {
+    transform: scaleX(-1);
+
+    @include responsive(height, 100%, 100%, 100%);
+    @include responsive(width, 100%, 100%, 100%);
+
+    object-fit: cover;
+  }
+
+  &__menu-icon {
+    background-image: url('../images/menu-bar-icon.svg');
+
+    @include icon(24px);
+    @include responsive(margin-top, 27px, 39px, 39px);
+    @include hover(background-image, url('../images/menu-bar-icon-hover.svg'));
+  }
+
+  &__logo {
+    display: flex;
+    justify-self: center;
+
+    width: 55px;
+    height: 61px;
+
+    background-image: url('../images/menu-NAMU-logo.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    @include responsive(margin-top, 9px, 15px, 15px);
+    @include hover(transform, scale($logo-hover-scale));
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: 1px solid $c-dark-green;
+
+    text-decoration: none;
+
+    @include responsive(height, 50px, 70px, 70px);
+    @include responsive(width, none, 270px, 270px);
+    @include hover(color, $c-dark-green);
+
+    &__text {
+      display: flex;
+      margin-inline: auto;
+    }
+
+    &__arrow-section {
+      display: flex;
+
+      aspect-ratio: 1 / 1;
+
+      color: white;
+
+      background-color: $c-dark-green;
+      background-image: url('../images/arrow-icon.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+
+      @include responsive(width, 50px, 70px, 70px);
+    }
+  }
+
+  .button:hover .button__arrow-section {
+    background-position: calc(50% + 5px) center;
+    transition: 0.3s;
+  }
+}

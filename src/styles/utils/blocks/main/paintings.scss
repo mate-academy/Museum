@@ -1,0 +1,42 @@
+.paintings {
+  display: none;
+
+  @include on-desktop {
+    @include page-grid;
+
+    gap: 30px;
+  }
+
+  &__link {
+    overflow: hidden;
+
+    &--mirrored {
+      scale: -1 1;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include hover(transform, scale($image-hover-scale));
+  }
+}
+
+.paintings__link--girl {
+  grid-column: span 4;
+}
+
+.paintings__link--village {
+  grid-column: span 8;
+}
+
+.paintings__link--park {
+  grid-column: span 8;
+  aspect-ratio: 2 / 1;
+}
+
+.paintings__link--sea {
+  grid-column: span 4;
+}
