@@ -1,0 +1,150 @@
+@use '../utils' as *;
+
+.footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+
+  padding-block: 50px 56px;
+
+  font: 400 14px/1.5 $body;
+
+  @include tablet {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-bottom: 41px;
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 30px;
+    padding-block: 48px 36px;
+  }
+
+  &__brand {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 40px;
+
+    @include tablet {
+      grid-column: 1;
+      flex-direction: column;
+      gap: 62px;
+      align-items: flex-start;
+      justify-content: flex-start;
+
+      margin: 0;
+    }
+
+    @include desktop {
+      grid-column: span 2;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__schedule,
+  &__contacts {
+    @include tablet {
+      grid-column: span 2;
+    }
+  }
+
+  &__heading {
+    margin-bottom: 20px;
+    font: inherit;
+  }
+
+  &__address {
+    display: grid;
+    font-style: normal;
+    overflow-wrap: anywhere;
+
+    a:hover {
+      color: $orange;
+    }
+  }
+
+  &__top {
+    grid-column: 1 / -1;
+    justify-self: end;
+
+    width: 50px;
+    height: 50px;
+    margin-top: 4px;
+    border: 1px solid $green;
+    border-radius: 50%;
+
+    background: url('/src/images/arrow-up.svg') center / 24px no-repeat;
+
+    transition: transform $duration;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__nav {
+    grid-column: 1 / -1;
+    margin-block: 20px 80px;
+    padding-top: 40px;
+    border-top: 1px solid rgb(26 90 76 / 50%);
+
+    @include tablet {
+      grid-column: 2 / span 4;
+      margin-block: 64px 120px;
+      padding-top: 64px;
+    }
+
+    @include desktop {
+      position: relative;
+
+      grid-column: 8 / span 4;
+      column-gap: 30px;
+
+      margin: 0;
+      padding: 0;
+      border: none;
+
+      &::before {
+        content: '';
+
+        position: absolute;
+        left: -65px;
+
+        width: 1px;
+        height: 260px;
+
+        background-color: rgb(26 90 76 / 50%);
+      }
+    }
+  }
+
+  &__credits {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column-reverse;
+    gap: 10px;
+    align-items: center;
+
+    font: 300 12px/17px $body;
+
+    @include tablet {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    @include desktop {
+      margin-top: 89px;
+    }
+  }
+}

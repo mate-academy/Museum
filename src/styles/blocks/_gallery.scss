@@ -1,0 +1,175 @@
+@use '../utils' as *;
+
+.artwork {
+  cursor: zoom-in;
+  overflow: hidden;
+  display: block;
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform $duration;
+  }
+
+  &:hover &__image {
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+.gallery {
+  margin-block: 100px;
+
+  @include tablet {
+    margin-block: 88px 92px;
+  }
+
+  @include desktop {
+    margin-block: 200px;
+  }
+
+  &__track {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    display: flex;
+    gap: 16px;
+
+    margin-top: 40px;
+    margin-right: -20px;
+    padding-right: 20px;
+
+    @include tablet {
+      gap: 20px;
+      margin: 48px -34px 0 0;
+      padding-right: 34px;
+    }
+
+    @include desktop {
+      overflow: visible;
+      display: grid;
+      grid-template-columns: 370px 370px 370px;
+      grid-template-rows: 600px 360px;
+      gap: 30px;
+
+      margin: 56px 0 0;
+      padding: 0;
+    }
+  }
+
+  &__item {
+    scroll-snap-align: start;
+    flex: 0 0 100%;
+    aspect-ratio: 280 / 410;
+    min-width: 0;
+
+    &--winter {
+      display: none;
+    }
+
+    @include tablet {
+      flex-basis: calc(50% - 10px);
+      aspect-ratio: 340 / 543;
+
+      &--winter {
+        display: block;
+      }
+    }
+
+    @include desktop {
+      aspect-ratio: auto;
+
+      &--geese {
+        display: none;
+      }
+
+      &--park,
+      &--winter {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 9px;
+    margin-bottom: -11px;
+
+    @include tablet {
+      margin-top: 21px;
+    }
+
+    @include desktop {
+      display: none;
+    }
+  }
+
+  &__dot {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+
+    &::before {
+      content: '';
+
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+
+      background-color: #e0e0e0;
+
+      transition: background-color $duration;
+    }
+
+    &:hover::before,
+    &[aria-current]::before {
+      background-color: $green;
+    }
+  }
+}
+
+.viewer {
+  max-width: 95vw;
+  max-height: 95dvh;
+  background: transparent;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 85%);
+  }
+
+  &__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    width: 40px;
+    height: 40px;
+
+    color: #fff;
+
+    background: $green;
+  }
+
+  &__image {
+    display: block;
+
+    width: 100vw;
+    max-width: 95vw;
+    max-height: 95dvh;
+
+    object-fit: contain;
+  }
+}
