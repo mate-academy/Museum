@@ -1,0 +1,206 @@
+@use '../utils' as *;
+
+.header {
+  --photo-height: clamp(300px, 93.75vw, 425px);
+
+  position: relative;
+
+  &__photo {
+    overflow: hidden;
+    height: var(--photo-height);
+    background: #d3e7f7;
+
+    @include tablet {
+      position: absolute;
+      inset: 0 0 0 calc(50% + 10px);
+      height: auto;
+    }
+
+    @include desktop {
+      left: calc(50% - 85px);
+    }
+  }
+
+  &__image {
+    transform: rotate(1deg) scale(1.03);
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    @include tablet {
+      transform: rotate(6.5deg) scale(1.15);
+      object-position: 32% center;
+    }
+
+    @include desktop {
+      transform: rotate(2.15deg) scale(1.05);
+      object-position: center;
+    }
+  }
+
+  &__inner {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 20px;
+
+    @include tablet {
+      align-items: flex-start;
+      padding: 127px 0 19px;
+    }
+
+    @include desktop {
+      padding: 206px 0 118px;
+    }
+  }
+
+  &__toggle,
+  &__logo {
+    position: absolute;
+    top: calc(9px - var(--photo-height));
+
+    @include tablet {
+      top: 15px;
+    }
+  }
+
+  &__toggle {
+    left: 0;
+    margin-top: 18px;
+
+    @include tablet {
+      margin-top: 24px;
+    }
+  }
+
+  &__logo {
+    left: 50%;
+    transform: translateX(-50%);
+
+    @media (max-width: 639px) {
+      font-size: 30px;
+    }
+
+    @include tablet {
+      left: calc(66.67% + 4px);
+    }
+
+    @include desktop {
+      left: 50%;
+    }
+  }
+
+  &__title {
+    font: 700 45px/1 $heading;
+    color: #000;
+    text-align: center;
+    text-transform: uppercase;
+
+    @include tablet {
+      font-size: clamp(44px, 7.04vw, 68px);
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    @include desktop {
+      font-size: 72px;
+      line-height: 86px;
+    }
+  }
+
+  &__tickets {
+    margin-top: 23px;
+
+    @include tablet {
+      margin-top: 38px;
+    }
+
+    @include desktop {
+      margin-top: 89px;
+      margin-left: 200px;
+    }
+  }
+
+  &__events {
+    display: none;
+
+    @include desktop {
+      position: absolute;
+      bottom: 0;
+      transform: rotate(180deg);
+
+      display: flex;
+      gap: 20px;
+      align-items: center;
+
+      writing-mode: vertical-rl;
+      font: 700 14px/1 $body;
+      color: $muted;
+      text-transform: uppercase;
+
+      &::before {
+        content: '';
+        width: 1px;
+        height: 70px;
+        background-color: $green;
+      }
+
+      &:hover {
+        color: $orange;
+      }
+    }
+  }
+}
+
+.tickets {
+  --size: 50px;
+
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: min(100%, 350px);
+  height: var(--size);
+  padding-right: var(--size);
+  border: 1px solid $green;
+
+  font: 500 16px/1 $body;
+  text-transform: uppercase;
+
+  background: linear-gradient(
+    to left,
+    $green var(--size),
+    transparent var(--size)
+  );
+
+  transition:
+    background-color $duration,
+    color $duration;
+
+  @include tablet {
+    --size: 70px;
+
+    width: 270px;
+  }
+
+  &::after {
+    @include chevron;
+
+    position: absolute;
+    right: calc(var(--size) / 2 - 2px);
+    color: #fff;
+  }
+
+  &:hover {
+    color: #fff;
+    background-color: $green;
+  }
+}

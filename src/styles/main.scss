@@ -1,7 +1,84 @@
-@import 'utils';
-@import 'fonts';
-@import 'typography';
+@use 'utils' as *;
+@use 'fonts';
+@use 'typography';
+@use 'blocks/header';
+@use 'blocks/navigation';
+@use 'blocks/events';
+@use 'blocks/gallery';
+@use 'blocks/subscribe';
+@use 'blocks/footer';
 
-body {
-  background: $c-gray;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: $body;
+  -webkit-font-smoothing: antialiased;
+  color: $ink;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color $duration;
+}
+
+button,
+input,
+dialog {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+}
+
+dialog::backdrop {
+  background: rgb(24 24 26 / 50%);
+}
+
+:focus-visible {
+  outline: 2px solid $orange;
+  outline-offset: 3px;
+}
+
+.container {
+  width: calc(100% - 40px);
+  max-width: 1170px;
+  margin-inline: auto;
+
+  @include tablet {
+    width: calc(100% - 68px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

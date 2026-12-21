@@ -1,0 +1,182 @@
+@use '../utils' as *;
+
+.icon {
+  display: grid;
+  place-items: center;
+
+  width: 24px;
+  height: 24px;
+
+  transition: transform $duration;
+
+  &:hover {
+    transform: scale(1.2);
+  }
+
+  &--menu::before {
+    content: '';
+
+    width: 18px;
+    height: 2px;
+
+    background: currentColor;
+    box-shadow:
+      0 -5px,
+      0 5px;
+  }
+
+  &--close::before,
+  &--close::after {
+    content: '';
+
+    transform: rotate(45deg);
+
+    grid-area: 1 / 1;
+
+    width: 16px;
+    height: 2px;
+
+    background: currentColor;
+  }
+
+  &--close::after {
+    transform: rotate(-45deg);
+  }
+
+  &--facebook {
+    background-image: url('/src/images/facebook.svg');
+  }
+
+  &--instagram {
+    background-image: url('/src/images/instagram.svg');
+  }
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-content: start;
+  align-items: start;
+
+  line-height: 1;
+
+  a {
+    width: fit-content;
+
+    &:hover {
+      color: $orange;
+    }
+  }
+}
+
+.schedule {
+  font: 400 14px/1.5 $body;
+
+  &__heading {
+    margin-bottom: 19px;
+    font: inherit;
+  }
+
+  &__hours {
+    padding: 0;
+    list-style: none;
+  }
+
+  &__note {
+    margin-top: 17px;
+  }
+
+  strong {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.menu {
+  position: fixed;
+  inset: 0 0 auto;
+
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0;
+
+  color: #fff;
+
+  background: $green;
+
+  &[open] {
+    animation: slide-down $duration;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 24px 28px;
+    padding-block: 27px;
+
+    @include tablet {
+      grid-template-columns: 24px 1fr 54.29%;
+      gap: clamp(16px, 5vw, 38px);
+      padding-block: 40px;
+    }
+
+    @include desktop {
+      grid-template-columns: 24px 367px 1fr;
+      gap: 103px;
+      padding-bottom: 48px;
+    }
+  }
+
+  &__nav {
+    gap: 24px 28px;
+    font-weight: 500;
+
+    @include tablet {
+      column-gap: 12px;
+    }
+
+    @include desktop {
+      gap: 30px 33px;
+      font-size: 22px;
+    }
+  }
+
+  &__schedule {
+    grid-column: 1 / -1;
+    padding-top: 23px;
+    border-top: 1px solid rgb(255 255 255 / 50%);
+
+    @include tablet {
+      display: grid;
+      grid-column: auto;
+      grid-template-columns: minmax(160px, 1fr) 1fr;
+      column-gap: 16px;
+
+      padding: 0 0 0 clamp(16px, 17vw - 92px, 38px);
+      border-top: none;
+      border-left: 1px solid rgb(255 255 255 / 50%);
+
+      .schedule__heading {
+        grid-column: 1 / -1;
+      }
+
+      .schedule__note {
+        margin: 0;
+      }
+    }
+
+    @include desktop {
+      grid-template-columns: 170px 170px;
+      column-gap: 30px;
+      padding-left: 102px;
+    }
+  }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
